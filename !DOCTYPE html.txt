@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MVF Tickets</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    font-family:Inter, Arial, sans-serif;
+}
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#111827,#1e293b);
+    color:white;
+}
+
+.card{
+    width:400px;
+    background:#1f2937;
+    border-radius:20px;
+    padding:35px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,.45);
+}
+
+.hidden{
+    display:none;
+}
+
+.logo{
+    font-size:38px;
+    margin-bottom:5px;
+}
+
+.subtitle{
+    color:#9ca3af;
+    margin-bottom:25px;
+}
+
+.ticket{
+    background:#111827;
+    border:1px solid #374151;
+    border-radius:15px;
+    padding:20px;
+    text-align:left;
+    margin-bottom:25px;
+}
+
+.badge{
+    display:inline-block;
+    background:#22c55e;
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.ticket h2{
+    margin:5px 0 15px;
+}
+
+.ticket p{
+    color:#d1d5db;
+}
+
+.price{
+    font-size:34px;
+    font-weight:bold;
+    color:#22c55e;
+    margin-top:15px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#2563eb;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+.loading{
+    height:18px;
+    background:#374151;
+    border-radius:20px;
+    overflow:hidden;
+    margin-top:25px;
+}
+
+.bar{
+    height:100%;
+    width:0%;
+    background:#22c55e;
+    transition:2s;
+}
+
+.spinner{
+    width:55px;
+    height:55px;
+    border:6px solid #374151;
+    border-top:6px solid #22c55e;
+    border-radius:50%;
+    margin:25px auto;
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+    100%{transform:rotate(360deg);}
+}
+
+.option{
+    background:#374151;
+    padding:15px;
+    margin:10px 0;
+    border-radius:12px;
+    cursor:pointer;
+}
+
+.option:hover{
+    background:#4b5563;
+}
+
+.final{
+    font-size:50px;
+    color:#ef4444;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HOME -->
+<div class="card" id="home">
+    <div class="logo">🎟️ MVF Tickets</div>
+    <div class="subtitle">MVF Fun Pass Portal</div>
+
+    <div class="ticket">
+        <div class="badge">LIMITED RELEASE</div>
+        <h2>MVF Fun Pass</h2>
+
+        <p>✔ Concert Access</p>
+        <p>✔ Digital Entry</p>
+        <p>✔ Mobile Pass</p>
+
+        <hr>
+
+        <p>Pass Price</p>
+        <div class="price">$57.99</div>
+    </div>
+
+    <button onclick="showStep('step1')">
+        MVF Fun Pass
+    </button>
+</div>
+
+
+<!-- STEP 1 -->
+<div class="card hidden" id="step1">
+    <h2>Checking ticket availability...</h2>
+
+    <div class="loading">
+        <div class="bar" id="bar"></div>
+    </div>
+</div>
+
+
+<!-- STEP 2 -->
+<div class="card hidden" id="step2">
+    <h2>✅ Good news!</h2>
+    <p>We found 1 MVF Fun Pass.</p>
+
+    <button onclick="showStep('step3')">
+        Reserve My Pass
+    </button>
+</div>
+
+
+<!-- STEP 3 -->
+<div class="card hidden" id="step3">
+    <h2>Applying exclusive discount...</h2>
+    <div class="spinner"></div>
+</div>
+
+
+<!-- STEP 4 -->
+<div class="card hidden" id="step4">
+    <h2>Verifying you're a real concert fan...</h2>
+    <p>Select your section:</p>
+
+    <div class="option" onclick="showStep('step5')">
+        🎤 Front Row
+    </div>
+
+    <div class="option" onclick="showStep('step5')">
+        💺 Back Row
+    </div>
+
+    <div class="option" onclick="showStep('step5')">
+        🔥 Pit
+    </div>
+</div>
+
+
+<!-- STEP 5 -->
+<div class="card hidden" id="step5">
+    <h2>Final confirmation...</h2>
+    <p>Your MVF Fun Pass is ready.</p>
+
+    <button onclick="showStep('final')">
+        Claim My Pass
+    </button>
+</div>
+
+
+<!-- FINAL -->
+<div class="card hidden" id="final">
+    <div class="final">💀</div>
+    <h1>GET UR MONEY UP</h1>
+
+    <p>
+        Presented by Lyrik Sterling
+    </p>
+
+    <button onclick="location.reload()">
+        Try Again
+    </button>
+</div>
+
+
+<script>
+
+function hideAll(){
+    document.querySelectorAll(".card").forEach(card=>{
+        card.classList.add("hidden");
+    });
+}
+
+function showStep(step){
+    hideAll();
+
+    document.getElementById(step).classList.remove("hidden");
+
+    if(step==="step1"){
+        setTimeout(()=>{
+            document.getElementById("bar").style.width="100%";
+        },100);
+
+        setTimeout(()=>{
+            showStep("step2");
+        },2200);
+    }
+
+    if(step==="step3"){
+        setTimeout(()=>{
+            showStep("step4");
+        },2000);
+    }
+}
+
+</script>
+
+</body>
+</html>
